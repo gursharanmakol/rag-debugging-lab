@@ -42,9 +42,9 @@ If you'd like to understand how the search works before you start, open the back
 > Your task:
 > 1. Reproduce the problem.
 > 2. Use the evaluation output to work out what is happening.
-> 3. Make the smallest appropriate code change.
-> 4. Rerun the evaluation and show that your change fixed it and that both evaluation checks pass.
-> 5. Add one evaluation question that fails on the original code and passes after your fix.
+> 3. Before you change any code, add one evaluation question to `eval/questions.yaml` that reproduces the problem, then run `evaluate` and confirm it fails.
+> 4. Make the smallest appropriate code change.
+> 5. Rerun the evaluation and show that your change fixed it, that your new question now passes, and that both evaluation checks pass.
 >
 > Do not change the existing evaluation questions or expected answers to make them pass.
 
@@ -219,6 +219,8 @@ If you are using your own activated Python environment, omit `uv run` and use `p
 
 `evaluate` shows which evaluation questions fail. `inspect` shows what happened for one question. The full command list is in the next section.
 
+Q01 is an example. Use the ID of any question that `evaluate` reports as FAIL.
+
 ## Commands
 
 ```
@@ -260,7 +262,7 @@ When a RAG result is wrong:
 1. Identify the document you expected.
 2. Check the **Top candidates by similarity**.
 3. Follow what happens **after eligibility**.
-4. Look for where the document changes from **kept** to **removed**, or disappears from the final results.
+4. Run `uv run python lab.py inspect Q01 --verbose`, using the ID of your failing question. Look for where the document changes from **kept** to **removed**, or disappears from the final results.
 5. Fix the first stage where the behavior diverges.
 6. Verify both the intended result and the surrounding invariant.
 
